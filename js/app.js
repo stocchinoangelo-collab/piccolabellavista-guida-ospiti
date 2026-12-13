@@ -404,12 +404,12 @@ const ROUTES={home:pgHome,casa:pgCasa,mangiare:pgMangiare,aperitivi:pgAperitivi,
  natura:()=>gemListPage(g=>g.cats.includes("natura"),t("nat_t"),t("nat_s"),"natura")};
 function render(keepScroll){
  const y=window.scrollY;
- const primary=['home','itinerari','mangiare','spiagge','senzaauto','utili'];
+ const primary=guestMode==='visit'?['home','ospedali','senzaauto','utili','casa']:guestMode==='work'?['home','senzaauto','casa','mangiare','utili','itinerari']:['home','itinerari','mangiare','spiagge','senzaauto','utili'];
  const menuLink=r=>'<a href="#'+r+'"'+(state.route===r?' class="on" aria-current="page"':'')+'>'+esc(t('nav_'+r))+'</a>';
  $("#menu").innerHTML='<button class="menu-close btn btn--ghost" data-menu-close>'+esc(t('close'))+' ×</button>'+primary.map(menuLink).join('')+'<details class="menu-more"'+(!primary.includes(state.route)?' open':'')+'><summary>'+esc(t('all_sections'))+'</summary><div class="menu-secondary">'+Object.keys(ROUTES).filter(r=>!primary.includes(r)).map(menuLink).join('')+'</div></details>';
  closeSheet();
  const fn=ROUTES[state.route]||pgHome;
- $("#view").innerHTML=fn();
+ $("#view").innerHTML=((guestMode||state.route!=="home")?guestBar():"")+fn();
  bindGlobal($("#view"));
  const explore=$("[data-explore]");if(explore)explore.addEventListener("click",e=>{e.preventDefault();$("#esplora").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
  hydrateArts($("#view"));
@@ -417,6 +417,18 @@ function render(keepScroll){
  window.scrollTo({top:keepScroll?y:0});
 }
 function bindGlobal(root){
+ root.querySelectorAll('[data-guest]').forEach(button=>button.addEventListener('click',()=>chooseGuest(button.dataset.guest)));
+ const guestPlace=root.querySelector('#guest-place'),guestTravel=root.querySelector('#guest-mode');
+ if(guestPlace&&guestTravel){
+  const refresh=()=>{
+   guestTrip[guestMode]=Number(guestPlace.value);
+   guestTrip.mode=guestTravel.value;
+   root.querySelector('#guest-directions').innerHTML=outingLinks(guestStops()[guestTrip[guestMode]][1],guestTrip.mode);
+  };
+  guestPlace.addEventListener('change',refresh);
+  guestTravel.addEventListener('change',refresh);
+ }
+
  const plan=root.querySelector('.stay #stay-start');
  if(plan){
   const firstPlace=root.querySelector('#stay-place');

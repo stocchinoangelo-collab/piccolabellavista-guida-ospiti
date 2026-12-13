@@ -629,3 +629,39 @@ const stayCopy={
  ['Ein Nachmittag mit Kunst','Besuche die Galleria Comunale d’Arte in den Giardini Pubblici. Wähle ein Bild der Sammlung Ingrao und beschreibe, was dir auffällt.','Wenn es aufklart, spaziere durch die öffentlichen Gärten. Runde den Tag mit einem Aperitivo in der Stadt ab.']
  ]}
 };
+
+const guestCopy={
+ it:{
+ welcome:'Benvenuti a Cagliari',question:'Come possiamo aiutarti?',change:'Cambia percorso',choose:'Scegli percorso',
+ names:['Vacanza','Lavoro','Visite in ospedale'],
+ descriptions:['Mare, itinerari e sapori sardi','Stazione, aeroporto e pausa pranzo','Percorsi e servizi per chi accompagna o fa visita'],
+ note:'Puoi cambiare in ogni momento. La scelta si azzera quando ricarichi la pagina.',
+ work:'La tua giornata di lavoro',care:'Muoversi tra casa e ospedale',dest:'Dove devi andare?',mode:'Come ti sposti?',
+ details:'Ospedali, taxi e informazioni utili',check:'Verifica il reparto e l’ingresso con la struttura prima di partire.',
+ quick:'Per la pausa e il rientro',useful:'Vicino a casa',near:['Pranzo veloce','Pasti da asporto','Parcheggi','Lavanderie','Farmacie','Supermercati','Giardini pubblici'],
+ warning:'Le ricerche si aprono su Google Maps. Verifica orari e disponibilità prima di uscire.',
+ home:'Servizi della casa',relax:'Dopo il lavoro',help:'Contatta Angelo e Viviana',guide:'Esplora la guida',station:'Stazione',airport:'Aeroporto',city:'Centro storico'
+ },
+ en:{
+ welcome:'Welcome to Cagliari',question:'How can we help?',change:'Switch guide',choose:'Choose a guide',
+ names:['Holiday','Business trip','Hospital visits'],
+ descriptions:['Beaches, day trips and Sardinian food','Travel, meals and studio amenities','Routes and services for visitors and companions'],
+ note:'Switch at any time. Your choice resets when you reload the page.',
+ work:'Your working day',care:'Getting to the hospital and back',dest:'Where are you going?',mode:'How will you travel?',
+ details:'Hospitals, taxis and useful information',check:'Confirm the department and entrance with the hospital before you go.',
+ quick:'Lunch breaks and after work',useful:'Near the studio',near:['Quick lunch','Takeaway','Parking','Laundries','Pharmacies','Supermarkets','Public gardens'],
+ warning:'These searches open in Google Maps. Check opening hours and availability before leaving.',
+ home:'Studio amenities',relax:'After work',help:'Contact Angelo and Viviana',guide:'Explore the guide',station:'Railway station',airport:'Airport',city:'Historic centre'
+ },
+ de:{
+ welcome:'Willkommen in Cagliari',question:'Wie können wir helfen?',change:'Bereich wechseln',choose:'Bereich wählen',
+ names:['Urlaub','Geschäftsreise','Krankenhausbesuche'],
+ descriptions:['Strände, Ausflüge und sardische Küche','Verbindungen, Essen und Ausstattung','Wege und Dienste für Besucher und Begleitpersonen'],
+ note:'Du kannst jederzeit wechseln. Beim Neuladen wird die Auswahl zurückgesetzt.',
+ work:'Dein Arbeitstag',care:'Zur Klinik und zurück',dest:'Wohin möchtest du?',mode:'Wie bist du unterwegs?',
+ details:'Kliniken, Taxis und praktische Hinweise',check:'Erkundige dich vor der Abfahrt bei der Klinik nach der Abteilung und dem richtigen Eingang.',
+ quick:'Mittagspause und Feierabend',useful:'In der Nähe',near:['Schnelles Mittagessen','Essen zum Mitnehmen','Parkplätze','Wäschereien','Apotheken','Supermärkte','Parks'],
+ warning:'Die Suche öffnet Google Maps. Prüfe Öffnungszeiten und Verfügbarkeit vorab.',
+ home:'Ausstattung der Unterkunft',relax:'Nach Feierabend',help:'Angelo und Viviana kontaktieren',guide:'Reiseführer öffnen',station:'Bahnhof',airport:'Flughafen',city:'Altstadt'
+ }
+};
