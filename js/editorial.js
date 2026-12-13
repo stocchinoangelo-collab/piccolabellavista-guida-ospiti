@@ -33,7 +33,7 @@ function venueMedia(v){
 
 function pgHome(){
  return '<section class="hero home-hero">'+photoMarkup('hero',true)+'<div class="hero-copy"><span class="kicker">'+esc(t('concierge_name'))+'</span><h1>'+esc(t('hero_title'))+'</h1><p>'+esc(t('host_voice'))+'</p><a class="btn btn--primary" href="#esplora" data-explore>'+esc(t('need_today'))+' ↓</a></div></section>'+
- '<section class="blk concierge-today" id="esplora" aria-labelledby="today-title"><div><span class="ordinal">01 · '+esc(t('guide_kicker'))+'</span><h2 class="sec" id="today-title">'+esc(t('need_today'))+'</h2><p class="sub">'+esc(t('plan_intro'))+'</p><a class="btn btn--primary" href="#itinerari">'+esc(t('plan_routes'))+' →</a></div><div class="context-links"><a class="quick" href="#senzaauto">'+esc(t('nav_senzaauto'))+'</a><a class="quick" href="#aperitivi">'+esc(t('evening'))+'</a><a class="quick" href="#vento">'+esc(t('beach_teaser'))+'</a></div></section>'+
+ '<section class="blk concierge-today" id="esplora" aria-labelledby="today-title"><div><span class="ordinal">01 · '+esc(t('guide_kicker'))+'</span><h2 class="sec" id="today-title">'+esc(t('need_today'))+'</h2><p class="sub">'+esc(t('plan_intro'))+'</p></div><div class="context-links"><a class="quick" href="#itinerari">'+esc(stayCopy[LANG].title)+' →</a><a class="quick" href="#senzaauto">'+esc(t('nav_senzaauto'))+'</a><a class="quick" href="#aperitivi">'+esc(t('evening'))+'</a><a class="quick" href="#vento">'+esc(t('beach_teaser'))+'</a></div>'+outingPanel()+'</section>'+
  '<section class="blk concierge-food" aria-labelledby="food-title">'+photoMarkup('fregola')+'<div><span class="ordinal">02</span><h2 class="sec" id="food-title">'+esc(t('need_food'))+'</h2><p class="sub">'+esc(t('food_teaser'))+'</p><div class="card__foot"><a class="btn btn--primary" href="#mangiare">'+esc(t('nav_mangiare'))+' →</a><a class="btn btn--ghost" href="#aperitivi">'+esc(t('nav_aperitivi'))+'</a><a class="text-link" href="#sapori">'+esc(t('nav_sapori'))+'</a></div></div></section>'+
  '<section class="blk" aria-labelledby="sea-title"><span class="ordinal">03</span><h2 class="sec" id="sea-title">'+esc(t('need_sea'))+'</h2><div class="concierge-places">'+[['spiagge','poetto','nav_spiagge','beach_teaser'],['storia','bastione','nav_storia','history_teaser']].map(([route,photo,title,sub])=>'<a class="discovery" href="#'+route+'">'+photoMarkup(photo)+'<div class="discovery-body"><h3>'+esc(t(title))+' →</h3><p>'+esc(t(sub))+'</p></div></a>').join('')+'</div></section>'+
  '<section class="blk concierge-help" aria-labelledby="help-title"><div><span class="ordinal">04</span><h2 class="sec" id="help-title">'+esc(t('need_help'))+'</h2><p class="sub">'+esc(t('mobility_teaser'))+'</p></div><div class="context-links"><a class="btn btn--primary" href="#senzaauto">'+esc(t('nav_senzaauto'))+' →</a><a class="btn btn--ghost" href="#utili">'+esc(t('help_short'))+'</a><a class="text-link" href="#casa">'+esc(t('nav_casa'))+'</a></div></section>'+
@@ -73,7 +73,7 @@ function pgSapori(){return pageHeading('nav_sapori','taste_intro')+
 function pgCasa(){return pageHeading('nav_casa','house_intro')+'<div class="house-layout"><article class="notice"><p>'+esc(t('house_services'))+'</p></article><article class="card"><div class="card__body"><h2>'+esc(t('arrival'))+'</h2><p>'+esc(t('arrival_note'))+'</p><div class="card__foot">'+externalLink('https://piccolabellavista.it/',t('property_site'),'btn btn--primary')+externalLink('https://wa.me/393931104422',t('contact_host'))+'</div></div></article></div>';}
 function pgSenzaAuto(){return pageHeading('nav_senzaauto','mobility_intro')+'<p class="source-link">'+externalLink('https://www.ctmcagliari.it/busfinder/',t('ctm_label'))+'</p><div class="grid transit-grid">'+GUIDE.transit.map(d=>'<article class="card"><div class="card__body"><h2>'+esc(L(d.name))+'</h2><p>'+esc(L(d.note))+'</p><div class="card__foot">'+externalLink(transitLink(d.query),t('plan_transit'),'btn btn--map')+(d.id==='ospedali'?['Ospedale Oncologico Cagliari','Ospedale Microcitemico Cagliari'].map(q=>externalLink(transitLink(q),q.replace('Ospedale ','').replace(' Cagliari',''))).join(''):'')+'</div></div></article>').join('')+'</div><section class="notice"><h2>'+esc(t('taxi_option'))+'</h2><p>'+esc(t('taxi_note'))+'</p></section>';}
 function pgStoria(){return pageHeading('nav_storia','history_intro')+'<div class="grid history-grid">'+GUIDE.routes.map((d,i)=>'<article class="card"><div class="card__body"><span class="kicker">'+esc(L(d.period))+'</span><h2>'+esc(L(d.name))+'</h2><p class="duration">'+esc(t('suggested_time'))+': '+esc(L(d.duration))+'</p><p>'+esc(L(d.why))+'</p><p><b>'+esc(t('who_for'))+':</b> '+esc(L(d.who))+'</p><div class="card__foot">'+externalLink(mapSearch(d.query),t('open_map'),'btn btn--map')+'</div></div></article>').join('')+'</div><section class="blk"><h2 class="sec">'+esc(t('timeline'))+'</h2><div class="tl">'+PERIODS.map(p=>'<div class="tl__item"><h3>'+esc(L(p.t))+'</h3><p>'+esc(L(p.d))+'</p><div class="tl__links">'+p.ids.map(id=>{const g=GEMS.find(x=>x.id===id);return g?'<button class="chip" data-open="'+esc(id)+'">'+esc(g.name)+'</button>':''}).join('')+'</div></div>').join('')+'</div></section>';}
-function pgUtili(){return pageHeading('nav_utili','useful_intro')+'<div class="grid"><article class="card"><div class="card__body"><h2>'+esc(t('contact_host'))+'</h2><p>'+esc(t('arrival_note'))+'</p>'+externalLink('https://wa.me/393931104422',t('contact_host'),'btn btn--primary')+'</div></article><article class="card"><div class="card__body"><h2>'+esc(t('offline_title'))+'</h2><p>'+esc(t('offline_note'))+'</p></div></article></div>';}
+function pgUtili(){return pageHeading('nav_utili','useful_intro')+nearbyServices()+'<div class="grid"><article class="card"><div class="card__body"><h2>'+esc(t('contact_host'))+'</h2><p>'+esc(t('arrival_note'))+'</p>'+externalLink('https://wa.me/393931104422',t('contact_host'),'btn btn--primary')+'</div></article><article class="card"><div class="card__body"><h2>'+esc(t('offline_title'))+'</h2><p>'+esc(t('offline_note'))+'</p></div></article></div>';}
 function pgFonti(){return pageHeading('nav_fonti','credits_intro')+'<section class="blk"><h2 class="sec">'+esc(t('source'))+'</h2><div class="source-list">'+GUIDE.sources.map(s=>externalLink(s.url,s.name)).join('')+'</div></section><section class="blk"><h2 class="sec">'+esc(t('photo_credit'))+'</h2><p class="sub">'+esc(t('photo_changes'))+'</p><div class="credits-grid">'+Object.values(PHOTOS).filter(p=>p.file).map(p=>'<article class="credit"><h3>'+esc(L(p.alt))+'</h3><p>'+esc(p.author)+' · Wikimedia Commons</p><p>'+externalLink(p.source,t('source'),'text-link')+' · '+externalLink(p.licenseUrl,p.license,'text-link')+'</p></article>').join('')+'</div></section>';}
 
 /* Hospital stays. Distances supplied in the approved brief; approximate, not live routing. */
@@ -90,4 +90,79 @@ function pgOspedali(){
  '<section class="blk notice"><h2>'+esc(t('hospital_doctor'))+'</h2><p>'+esc(t('hospital_address'))+'</p><div class="card__foot">'+phone('+390706095002','070 6095002')+phone('+390706095005','070 6095005')+phone('+393669336016','366 9336016')+externalLink('https://www.asl8cagliari.it/strutture/guardia-medica-distretto-1-pirri-e-monserrato/',t('hospital_source'))+'</div><p><strong>'+esc(t('hospital_warning'))+'</strong></p></section>'+
  '<section class="blk"><h2 class="sec">'+esc(t('hospital_emergency'))+'</h2><div class="card__foot">'+phone('112','112')+phone('118','118')+'</div></section>'+
  '<section class="blk concierge-help"><div><h2 class="sec">'+esc(t('hospital_cta'))+'</h2></div>'+externalLink('https://wa.me/393931104422',t('hospital_whatsapp'),'btn btn--primary')+'</section>';
+}
+
+// Keep choices in memory for this visit only.
+const outingChoices = [
+ ['centro','outingCentro','outingCityText'],
+ ['poetto','outingSea','outingSeaText'],
+ ['molentargius','outingPark','outingParkText']
+];
+const outing = {place:'centro',mode:'transit'};
+function outingPanel(){
+ const group=(key,label,items)=>'<fieldset><legend>'+esc(t(label))+'</legend><div>'+
+  items.map(([id,text])=>'<label><input type="radio" name="outing-'+key+'" data-outing="'+key+'" value="'+id+'"'+(outing[key]===id?' checked':'')+'><span>'+esc(t(text))+'</span></label>').join('')+'</div></fieldset>';
+ return '<div class="outing">'+group('place','outingWhere',outingChoices)+
+  group('mode','outingHow',[['transit','outingBus'],['driving','outingCar']])+
+  '<div id="outing-result" aria-live="polite" aria-atomic="true">'+outingResult()+'</div></div>';
+}
+function outingResult(){
+ const place=GUIDE.transit.find(d=>d.id===outing.place);
+ const choice=outingChoices.find(d=>d[0]===outing.place);
+ if(!place||!choice)return '';
+ return '<h3>'+esc(L(place.name))+'</h3><p>'+esc(t(choice[2]))+'</p>'+
+  (outing.mode==='transit'?'<p class="outing-note">'+esc(L(place.note))+'</p>':'')+
+  outingLinks(place.query);
+}
+function outingLinks(query){
+ const route=(a,b)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+outing.mode;
+ const home=CONFIG.home.address;
+ return '<div class="outing-actions">'+externalLink(route(home,query),t('outingGo'),'btn btn--primary')+
+  externalLink(route(query,home),t('outingBack'))+'</div><small>'+esc(t('outingMap'))+'</small>';
+}
+
+const stayPlan={start:'',length:1,indoor:false};
+const museumStops=[
+ ['Museo Archeologico Nazionale Piazza Arsenale 1 Cagliari','https://museinazionalicagliari.cultura.gov.it/musei/museo-archeologico/'],
+ ['Galleria Comunale Arte Giardini Pubblici Cagliari','https://sistemamuseale.museicivicicagliari.it/galleria-comunale-darte-cagliari/']
+];
+function dayKey(d){
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function dayPlus(d,n){
+ const result=new Date(d);result.setDate(result.getDate()+n);return result;
+}
+function planMarkup(){
+ const c=stayCopy[LANG],today=dayKey(startOfToday());
+ return '<section class="stay" aria-labelledby="stay-title"><h2 id="stay-title">'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p>'+
+ '<div class="stay-controls"><label>'+esc(c.start)+'<input type="date" id="stay-start" min="'+today+'" value="'+esc(stayPlan.start||today)+'"></label>'+
+ '<label>'+esc(c.duration)+'<select id="stay-length">'+[0,1,3,5].map((n,i)=>'<option value="'+n+'"'+(stayPlan.length===n?' selected':'')+'>'+esc(c.lengths[i])+'</option>').join('')+'</select></label>'+
+ '<label>'+esc(t('outingWhere'))+'<select id="stay-place">'+outingChoices.map(([id,text])=>'<option value="'+id+'"'+(outing.place===id?' selected':'')+'>'+esc(t(text))+'</option>').join('')+'</select></label>'+
+ '<label>'+esc(t('outingHow'))+'<select id="stay-mode">'+['transit','driving'].map(m=>'<option value="'+m+'"'+(outing.mode===m?' selected':'')+'>'+esc(t(m==='transit'?'outingBus':'outingCar'))+'</option>').join('')+'</select></label></div>'+
+ '<label class="rain-choice"><input type="checkbox" id="stay-indoor"'+(stayPlan.indoor?' checked':'')+'>'+esc(c.rain)+'</label>'+
+ '<div id="stay-output" aria-live="polite">'+stayResults()+'</div></section>';
+}
+function stayResults(){
+ const c=stayCopy[LANG],start=parseISOorEU(stayPlan.start)||startOfToday();
+ if(start<startOfToday()||start.getFullYear()>9999)return '<p role="alert">'+esc(c.invalid)+'</p>';
+ const n=stayPlan.length||1,end=dayPlus(start,n-1);
+ const first=outingChoices.findIndex(a=>a[0]===outing.place);
+ const outside=[first,...[0,1,2].filter(i=>i!==first)];
+ const order=stayPlan.indoor?[3,4,...outside]:[...outside,3,4];
+ const fmt=new Intl.DateTimeFormat(LANG,{weekday:'short',day:'numeric',month:'short'});
+ const days=order.slice(0,n).map((id,i)=>{
+  const [title,brief,extra]=c.cards[id];
+  const [query,official]=id<3?[GUIDE.transit.find(d=>d.id===outingChoices[id][0]).query]:museumStops[id-3];
+  return '<article class="stay-day"><span class="ordinal">'+esc(c.day)+' '+(i+1)+' · '+esc(fmt.format(dayPlus(start,i)))+'</span><h3>'+esc(title)+'</h3><p>'+esc(brief)+'</p>'+
+   (stayPlan.length?'<p>'+esc(extra)+'</p>':'')+(official?externalLink(official,c.hours,'text-link'):'')+outingLinks(query)+'</article>';
+ });
+ const events=EVENT_INDEX.filter(x=>x.start&&!x.stato&&evVisible(x)&&x.start<=end&&(x.end||x.start)>=start).sort(evSorter);
+ return '<p class="stay-note">'+esc(stayPlan.length?c.hint:c.short+' '+c.hint)+'</p><div class="stay-days">'+days.join('')+'</div>'+
+ '<div class="stay-ideas">'+['sapori','mangiare','aperitivi','utili'].map(r=>'<a href="#'+r+'">'+esc(t('nav_'+r))+'</a>').join('')+'</div>'+
+ '<h3>'+esc(c.dates)+'</h3>'+(events.length?events.map(evCard).join(''):'<p>'+esc(c.empty)+'</p>')+'<a class="text-link" href="#eventi">'+esc(t('nav_eventi'))+' →</a>';
+}
+function nearbyServices(){
+ const c=stayCopy[LANG];
+ return '<section class="stay"><h2>'+esc(c.near)+'</h2><p>'+esc(c.serviceNote)+'</p><div class="stay-ideas">'+
+ ['supermercati','farmacie','fermate autobus','bancomat'].map((q,i)=>externalLink(mapSearch(q+' vicino a '+CONFIG.home.address),c.services[i],'text-link')).join('')+'</div></section>';
 }
