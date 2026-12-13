@@ -570,3 +570,28 @@ Object.assign(I18N.de, {
   "hospital_cta": "Benötigen Sie Informationen für Ihren Aufenthalt?",
   "hospital_whatsapp": "Angelo und Viviana auf WhatsApp kontaktieren"
 });
+
+Object.assign(I18N.it,{
+ outingWhere:"Dove vuoi andare?",outingHow:"Come ti sposti?",outingBus:"Mezzi pubblici",outingCar:"Auto",
+ outingGo:"Da casa",outingBack:"Rientro a casa",outingMap:"Apri il percorso in Google Maps. Per il ritorno imposta l’orario di partenza.",
+ outingCentro:"Castello",outingSea:"Poetto",outingPark:"Molentargius",
+ outingCityText:"Parti dal Bastione di Saint Remy, poi sali tra le vie di Castello fino a Piazza Palazzo.",
+ outingSeaText:"Passeggia sul lungomare con la Sella del Diavolo sullo sfondo. Prima di fare il bagno controlla le condizioni sul posto.",
+ outingParkText:"Scegli un sentiero aperto tra le saline e cerca i fenicotteri da lontano. Verifica gli orari del parco prima di partire."
+});
+Object.assign(I18N.en,{
+ outingWhere:"Where would you like to go?",outingHow:"How will you travel?",outingBus:"Public transport",outingCar:"Car",
+ outingGo:"From the studio",outingBack:"Back to the studio",outingMap:"Open directions in Google Maps. Set your departure time for the return trip.",
+ outingCentro:"Castello",outingSea:"Poetto",outingPark:"Molentargius",
+ outingCityText:"Start at the Bastione di Saint Remy and walk uphill through Castello to Piazza Palazzo.",
+ outingSeaText:"Walk along the seafront with the Sella del Diavolo in view. Check local conditions before swimming.",
+ outingParkText:"Follow an open trail through the salt pans and look for flamingos from a distance. Check park opening times before leaving."
+});
+Object.assign(I18N.de,{
+ outingWhere:"Wohin möchtest du?",outingHow:"Wie bist du unterwegs?",outingBus:"Bus und Bahn",outingCar:"Auto",
+ outingGo:"Von der Unterkunft",outingBack:"Zurück zur Unterkunft",outingMap:"Öffne die Route in Google Maps. Gib für die Rückfahrt die gewünschte Abfahrtszeit an.",
+ outingCentro:"Castello",outingSea:"Poetto",outingPark:"Molentargius",
+ outingCityText:"Starte an der Bastione di Saint Remy und gehe durch die Gassen von Castello hinauf zur Piazza Palazzo.",
+ outingSeaText:"Spaziere an der Strandpromenade mit Blick auf die Sella del Diavolo. Prüfe vor dem Baden die Bedingungen vor Ort.",
+ outingParkText:"Folge einem geöffneten Weg durch die Salinen und beobachte die Flamingos aus der Ferne. Prüfe vorab die Öffnungszeiten des Parks."
+});

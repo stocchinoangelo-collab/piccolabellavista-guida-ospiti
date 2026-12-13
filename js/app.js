@@ -417,6 +417,10 @@ function render(keepScroll){
  window.scrollTo({top:keepScroll?y:0});
 }
 function bindGlobal(root){
+ root.querySelectorAll("[data-outing]").forEach(input=>input.addEventListener("change",()=>{
+  outing[input.dataset.outing]=input.value;
+  root.querySelector("#outing-result").innerHTML=outingResult();
+ }));
  root.querySelectorAll("[data-f]").forEach(inp=>inp.addEventListener("change",()=>{
   const f=state.filters;
   if(inp.dataset.f==="cat"){inp.checked?f.cats.add(inp.value):f.cats.delete(inp.value);}

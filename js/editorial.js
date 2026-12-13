@@ -33,7 +33,7 @@ function venueMedia(v){
 
 function pgHome(){
  return '<section class="hero home-hero">'+photoMarkup('hero',true)+'<div class="hero-copy"><span class="kicker">'+esc(t('concierge_name'))+'</span><h1>'+esc(t('hero_title'))+'</h1><p>'+esc(t('host_voice'))+'</p><a class="btn btn--primary" href="#esplora" data-explore>'+esc(t('need_today'))+' ↓</a></div></section>'+
- '<section class="blk concierge-today" id="esplora" aria-labelledby="today-title"><div><span class="ordinal">01 · '+esc(t('guide_kicker'))+'</span><h2 class="sec" id="today-title">'+esc(t('need_today'))+'</h2><p class="sub">'+esc(t('plan_intro'))+'</p><a class="btn btn--primary" href="#itinerari">'+esc(t('plan_routes'))+' →</a></div><div class="context-links"><a class="quick" href="#senzaauto">'+esc(t('nav_senzaauto'))+'</a><a class="quick" href="#aperitivi">'+esc(t('evening'))+'</a><a class="quick" href="#vento">'+esc(t('beach_teaser'))+'</a></div></section>'+
+ '<section class="blk concierge-today" id="esplora" aria-labelledby="today-title"><div><span class="ordinal">01 · '+esc(t('guide_kicker'))+'</span><h2 class="sec" id="today-title">'+esc(t('need_today'))+'</h2><p class="sub">'+esc(t('plan_intro'))+'</p></div><div class="context-links"><a class="quick" href="#itinerari">'+esc(t('plan_routes'))+' →</a><a class="quick" href="#senzaauto">'+esc(t('nav_senzaauto'))+'</a><a class="quick" href="#aperitivi">'+esc(t('evening'))+'</a><a class="quick" href="#vento">'+esc(t('beach_teaser'))+'</a></div>'+outingPanel()+'</section>'+
  '<section class="blk concierge-food" aria-labelledby="food-title">'+photoMarkup('fregola')+'<div><span class="ordinal">02</span><h2 class="sec" id="food-title">'+esc(t('need_food'))+'</h2><p class="sub">'+esc(t('food_teaser'))+'</p><div class="card__foot"><a class="btn btn--primary" href="#mangiare">'+esc(t('nav_mangiare'))+' →</a><a class="btn btn--ghost" href="#aperitivi">'+esc(t('nav_aperitivi'))+'</a><a class="text-link" href="#sapori">'+esc(t('nav_sapori'))+'</a></div></div></section>'+
  '<section class="blk" aria-labelledby="sea-title"><span class="ordinal">03</span><h2 class="sec" id="sea-title">'+esc(t('need_sea'))+'</h2><div class="concierge-places">'+[['spiagge','poetto','nav_spiagge','beach_teaser'],['storia','bastione','nav_storia','history_teaser']].map(([route,photo,title,sub])=>'<a class="discovery" href="#'+route+'">'+photoMarkup(photo)+'<div class="discovery-body"><h3>'+esc(t(title))+' →</h3><p>'+esc(t(sub))+'</p></div></a>').join('')+'</div></section>'+
  '<section class="blk concierge-help" aria-labelledby="help-title"><div><span class="ordinal">04</span><h2 class="sec" id="help-title">'+esc(t('need_help'))+'</h2><p class="sub">'+esc(t('mobility_teaser'))+'</p></div><div class="context-links"><a class="btn btn--primary" href="#senzaauto">'+esc(t('nav_senzaauto'))+' →</a><a class="btn btn--ghost" href="#utili">'+esc(t('help_short'))+'</a><a class="text-link" href="#casa">'+esc(t('nav_casa'))+'</a></div></section>'+
@@ -90,4 +90,30 @@ function pgOspedali(){
  '<section class="blk notice"><h2>'+esc(t('hospital_doctor'))+'</h2><p>'+esc(t('hospital_address'))+'</p><div class="card__foot">'+phone('+390706095002','070 6095002')+phone('+390706095005','070 6095005')+phone('+393669336016','366 9336016')+externalLink('https://www.asl8cagliari.it/strutture/guardia-medica-distretto-1-pirri-e-monserrato/',t('hospital_source'))+'</div><p><strong>'+esc(t('hospital_warning'))+'</strong></p></section>'+
  '<section class="blk"><h2 class="sec">'+esc(t('hospital_emergency'))+'</h2><div class="card__foot">'+phone('112','112')+phone('118','118')+'</div></section>'+
  '<section class="blk concierge-help"><div><h2 class="sec">'+esc(t('hospital_cta'))+'</h2></div>'+externalLink('https://wa.me/393931104422',t('hospital_whatsapp'),'btn btn--primary')+'</section>';
+}
+
+// Keep choices in memory for this visit only.
+const outingChoices = [
+ ['centro','outingCentro','outingCityText'],
+ ['poetto','outingSea','outingSeaText'],
+ ['molentargius','outingPark','outingParkText']
+];
+const outing = {place:'centro',mode:'transit'};
+function outingPanel(){
+ const group=(key,label,items)=>'<fieldset><legend>'+esc(t(label))+'</legend><div>'+
+  items.map(([id,text])=>'<label><input type="radio" name="outing-'+key+'" data-outing="'+key+'" value="'+id+'"'+(outing[key]===id?' checked':'')+'><span>'+esc(t(text))+'</span></label>').join('')+'</div></fieldset>';
+ return '<div class="outing">'+group('place','outingWhere',outingChoices)+
+  group('mode','outingHow',[['transit','outingBus'],['driving','outingCar']])+
+  '<div id="outing-result" aria-live="polite" aria-atomic="true">'+outingResult()+'</div></div>';
+}
+function outingResult(){
+ const place=GUIDE.transit.find(d=>d.id===outing.place);
+ const choice=outingChoices.find(d=>d[0]===outing.place);
+ if(!place||!choice)return '';
+ const route=(a,b)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+outing.mode;
+ const home=CONFIG.home.address;
+ return '<h3>'+esc(L(place.name))+'</h3><p>'+esc(t(choice[2]))+'</p>'+
+  (outing.mode==='transit'?'<p class="outing-note">'+esc(L(place.note))+'</p>':'')+
+  '<div class="outing-actions">'+externalLink(route(home,place.query),t('outingGo'),'btn btn--primary')+
+  externalLink(route(place.query,home),t('outingBack'))+'</div><small>'+esc(t('outingMap'))+'</small>';
 }
