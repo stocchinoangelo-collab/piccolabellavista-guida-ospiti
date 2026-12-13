@@ -588,10 +588,44 @@ Object.assign(I18N.en,{
  outingParkText:"Follow an open trail through the salt pans and look for flamingos from a distance. Check park opening times before leaving."
 });
 Object.assign(I18N.de,{
- outingWhere:"Wohin möchtest du?",outingHow:"Wie bist du unterwegs?",outingBus:"Bus und Bahn",outingCar:"Auto",
+ outingWhere:"Wohin möchtest du?",outingHow:"Wie bist du unterwegs?",outingBus:"Öffentliche Verkehrsmittel",outingCar:"Auto",
  outingGo:"Von der Unterkunft",outingBack:"Zurück zur Unterkunft",outingMap:"Öffne die Route in Google Maps. Gib für die Rückfahrt die gewünschte Abfahrtszeit an.",
  outingCentro:"Castello",outingSea:"Poetto",outingPark:"Molentargius",
  outingCityText:"Starte an der Bastione di Saint Remy und gehe durch die Gassen von Castello hinauf zur Piazza Palazzo.",
  outingSeaText:"Spaziere an der Strandpromenade mit Blick auf die Sella del Diavolo. Prüfe vor dem Baden die Bedingungen vor Ort.",
  outingParkText:"Folge einem geöffneten Weg durch die Salinen und beobachte die Flamingos aus der Ferne. Prüfe vorab die Öffnungszeiten des Parks."
 });
+
+/* Stay planner. Keep destination names in Italian for maps. */
+const stayCopy={
+ it:{
+ title:'Cagliari al tuo ritmo',intro:'Scegli quando iniziare e quanto tempo hai. Puoi cambiare programma anche se piove.',
+ start:'Primo giorno',duration:'Tempo a disposizione',lengths:['2 ore','1 giorno','3 giorni','5 giorni'],rain:'Inizia al coperto',day:'Giorno',hours:'Orari e biglietti',more:'Altre idee per la giornata',dates:'Eventi in programma',empty:'Nessun evento confermato nella guida per queste date. Trovi le ricorrenze nella sezione eventi.',invalid:'Scegli oggi o una data futura.',short:'Due ore sul posto, oltre al viaggio.',hint:'Controlla aperture e collegamenti prima di partire. Le tappe si possono scambiare.',near:'Vicino alla casa',services:['Supermercati','Farmacie','Fermate bus','Bancomat'],serviceNote:'Cerca nei dintorni di Via Bellavista su Google Maps. Controlla gli orari prima di uscire.',
+ cards:[
+ ['Castello, tra vicoli e terrazze','Dal Bastione di Saint Remy sali verso Piazza Palazzo. Fermati a osservare i balconi e le botteghe lungo la salita.','Scendi verso la Marina. A pranzo cerca i malloreddus alla campidanese e nel pomeriggio passeggia sotto i portici di via Roma.'],
+ ['Il Poetto senza fretta','Scegli un tratto di lungomare e cammina verso la Sella del Diavolo. Per una pausa cerca un chiosco aperto.','Se il tempo lo permette, resta per la luce del pomeriggio. Per cena chiedi se c’è la fregola con le arselle.'],
+ ['Le saline di Molentargius','Parti dall’ingresso di via La Palma. Segui i sentieri aperti e osserva da lontano gli uccelli delle saline.','Porta acqua e binocolo. Verifica gli orari del parco e rientra prima della chiusura. La sera prova una seada al miele.'],
+ ['La Sardegna dei bronzetti','Alla Cittadella dei Musei entra nel Museo Archeologico Nazionale. Cerca i bronzetti nuragici e osserva come sono vestite le figure.','Se torna il sole, prosegui verso il belvedere di Buoncammino. Altrimenti scegli una pausa in un caffè di Castello.'],
+ ['Un pomeriggio tra i quadri','Alla Galleria Comunale d’Arte dei Giardini Pubblici cerca la collezione Ingrao. Scegli un quadro e prova a raccontare cosa ti ha colpito.','Se smette di piovere, passeggia nei Giardini Pubblici. Concludi la giornata con un aperitivo in città.']
+ ]},
+ en:{
+ title:'Cagliari at your pace',intro:'Choose your first day and how much time you have. Switch to an indoor start if it rains.',
+ start:'First day',duration:'Time available',lengths:['2 hours','1 day','3 days','5 days'],rain:'Start indoors',day:'Day',hours:'Opening times and tickets',more:'More ideas for your day',dates:'Events during your visit',empty:'No confirmed events in the guide for these dates. See the events page for local traditions.',invalid:'Choose today or a future date.',short:'Two hours at the destination, plus travel time.',hint:'Check opening times and transport before leaving. Feel free to swap days.',near:'Near the studio',services:['Supermarkets','Pharmacies','Bus stops','ATMs'],serviceNote:'Search near Via Bellavista on Google Maps. Check opening times before leaving.',
+ cards:[
+ ['Castello, alleys and terraces','Walk uphill from the Bastione di Saint Remy to Piazza Palazzo. Look out for balconies and small shops along the way.','Head down to Marina for a plate of malloreddus alla campidanese, then stroll under the arcades of Via Roma.'],
+ ['A slow day at Poetto','Walk along the promenade towards the Sella del Diavolo. Stop at an open beach kiosk for a break.','Stay for the afternoon light if the weather allows. Ask for fregola with clams at dinner.'],
+ ['The salt pans of Molentargius','Start at the Via La Palma entrance. Follow the open trails and watch the birds from a distance.','Bring water and binoculars. Check park hours and leave before closing. Try a honey-drizzled seada in the evening.'],
+ ['Sardinia in miniature','Visit the National Archaeological Museum in the Cittadella dei Musei. Look for the Nuragic bronze figurines and notice what they are wearing.','If the sun comes out, walk towards the Buoncammino viewpoint. Otherwise stop at a café in Castello.'],
+ ['An afternoon with art','Visit the Galleria Comunale d’Arte in the Giardini Pubblici. Pick a painting from the Ingrao collection and describe what caught your eye.','If the rain stops, explore the public gardens. Finish the day with an aperitivo in town.']
+ ]},
+ de:{
+ title:'Cagliari in deinem Tempo',intro:'Wähle den ersten Tag und die Dauer. Bei Regen kannst du mit einem Museumsbesuch beginnen.',
+ start:'Erster Tag',duration:'Deine Zeit',lengths:['2 Stunden','1 Tag','3 Tage','5 Tage'],rain:'Drinnen beginnen',day:'Tag',hours:'Öffnungszeiten und Tickets',more:'Weitere Ideen für den Tag',dates:'Veranstaltungen während deines Besuchs',empty:'Für diese Tage sind im Reiseführer keine Veranstaltungen bestätigt. Unter Veranstaltungen findest du lokale Feste.',invalid:'Wähle heute oder ein späteres Datum.',short:'Zwei Stunden vor Ort, zuzüglich Anfahrt.',hint:'Prüfe Öffnungszeiten und Verbindungen vorab. Du kannst die Tage auch tauschen.',near:'In der Nähe der Unterkunft',services:['Supermärkte','Apotheken','Bushaltestellen','Geldautomaten'],serviceNote:'Suche in Google Maps rund um die Via Bellavista. Prüfe vorab die Öffnungszeiten.',
+ cards:[
+ ['Gassen und Terrassen in Castello','Steige von der Bastione di Saint Remy zur Piazza Palazzo hinauf. Achte auf die Balkone und kleinen Läden.','Geh hinunter ins Viertel Marina und probiere Malloreddus alla campidanese. Spaziere danach unter den Arkaden der Via Roma.'],
+ ['Ein ruhiger Tag am Poetto','Spaziere an der Promenade in Richtung Sella del Diavolo. Lege eine Pause an einem geöffneten Strandkiosk ein.','Genieße bei gutem Wetter das Nachmittagslicht. Frag abends nach Fregola mit Venusmuscheln.'],
+ ['Die Salinen von Molentargius','Beginne am Eingang Via La Palma. Bleib auf den geöffneten Wegen und beobachte die Vögel aus der Ferne.','Nimm Wasser und ein Fernglas mit. Prüfe die Öffnungszeiten und verlasse den Park rechtzeitig. Probiere abends eine Seada mit Honig.'],
+ ['Sardinien im Kleinformat','Besuche das Archäologische Nationalmuseum in der Cittadella dei Musei. Schau dir die Kleidung der nuraghischen Bronzefiguren an.','Bei Sonne geht es weiter zum Aussichtspunkt Buoncammino. Bei Regen lädt ein Café in Castello zur Pause ein.'],
+ ['Ein Nachmittag mit Kunst','Besuche die Galleria Comunale d’Arte in den Giardini Pubblici. Wähle ein Bild der Sammlung Ingrao und beschreibe, was dir auffällt.','Wenn es aufklart, spaziere durch die öffentlichen Gärten. Runde den Tag mit einem Aperitivo in der Stadt ab.']
+ ]}
+};

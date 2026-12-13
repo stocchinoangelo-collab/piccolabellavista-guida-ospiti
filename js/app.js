@@ -359,7 +359,7 @@ function pgItinerari(){
   '<li><b>'+esc(t("ph_afternoon"))+"</b><span>"+esc(near?near.name:"")+"</span></li>"+
   '<li><b>'+esc(t("ph_sunset"))+"</b><span>"+esc(t("itin_view"))+"</span></li></ol>"+
   '<div style="margin-top:.8rem"><a class="btn btn--map btn--sm" target="_blank" rel="noopener" href="'+gmLink(top.coords)+'">'+esc(t("take_me"))+"</a></div></article>";}
- return '<section class="hero"><span class="kicker">🚗</span><h2 class="sec">'+esc(t("itin_t"))+'</h2><p class="sub">'+esc(t("itin_s"))+"</p></section>"+auto+
+ return planMarkup()+'<h2 class="sec">'+esc(stayCopy[LANG].more)+'</h2>'+auto+
  ITINS.filter(i=>!i.auto).map(i=>'<article class="itin"><h3 class="sec">'+i.ic+" "+esc(L(i.name))+"</h3><ol>"+
  i.steps.map(st=>"<li><b>"+esc(L(st[0]))+"</b><span>"+esc(L(st[1]))+"</span></li>").join("")+"</ol></article>").join("");}
 function pgMappa(){return '<section class="hero"><span class="kicker">📍</span><h2 class="sec">'+esc(t("map_t"))+'</h2><p class="sub">'+esc(t("map_s"))+"</p></section>"+
@@ -417,6 +417,28 @@ function render(keepScroll){
  window.scrollTo({top:keepScroll?y:0});
 }
 function bindGlobal(root){
+ const plan=root.querySelector('.stay #stay-start');
+ if(plan){
+  const firstPlace=root.querySelector('#stay-place');
+  const indoor=root.querySelector('#stay-indoor');
+  const length=root.querySelector('#stay-length');
+  function syncPlan(){
+   firstPlace.closest('label').hidden=indoor.checked && Number(length.value)<=1;
+  }
+  syncPlan();
+  plan.closest('.stay').addEventListener('change',()=>{
+   syncPlan();
+   stayPlan.start=plan.value;
+   stayPlan.length=Number(length.value);
+   stayPlan.indoor=indoor.checked;
+   outing.mode=root.querySelector('#stay-mode').value;
+   outing.place=firstPlace.value;
+   const result=root.querySelector('#stay-output');
+   if(!plan.value||!plan.validity.valid)result.textContent=stayCopy[LANG].invalid;
+   else result.innerHTML=stayResults();
+  });
+ }
+
  root.querySelectorAll("[data-outing]").forEach(input=>input.addEventListener("change",()=>{
   outing[input.dataset.outing]=input.value;
   root.querySelector("#outing-result").innerHTML=outingResult();
