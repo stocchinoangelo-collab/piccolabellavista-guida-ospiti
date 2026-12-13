@@ -37,3 +37,23 @@ assert(result.includes('ongoing')&&result.includes('lastday'));
 for(const name of ['after','old','pending'])assert(!result.includes('>'+name+'<'));
 assert.equal(run("dayKey(dayPlus(parseISOorEU('2027-03-27'),2))"),'2027-03-29');
 console.log('PASS 144 plan combinations, date filtering and service links');
+
+for(const lang of ['it','en','de']){
+ run('LANG="'+lang+'";guestMode=null');
+ const picker=run('pgHome()');
+ for(const mode of ['holiday','work','visit']){
+  assert(picker.includes('data-guest="'+mode+'"'));
+  const html=run('guestMode="'+mode+'";pgHome()');
+  assert(!html.includes('undefined'));
+  if(mode==='holiday')assert(html.includes('id="esplora"'));
+  else {
+   assert(html.includes('id="guest-place"'));
+   assert.equal(run('guestStops().length'),mode==='visit'?4:3);
+   if(mode==='visit')assert(html.includes('Brotzu')&&html.includes('Businco'));
+   for(const travel of ['transit','driving']){
+    assert.equal(run('outingLinks("Test","'+travel+'")').split('travelmode='+travel).length,3);
+   }
+  }
+ }
+}
+console.log('PASS guest routes IT/EN/DE');

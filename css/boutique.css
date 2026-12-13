@@ -203,3 +203,33 @@ h2.sec{font-size:clamp(1.5rem,3vw,2rem);font-weight:400;line-height:1.25;display
 .stay-ideas a{font-size:1rem;padding:10px 15px;border-radius:22px;background:#fff;min-height:44px;color:#104760;text-decoration:underline;text-underline-offset:3px}
 .stay :focus-visible{outline:3px solid #925122;outline-offset:3px}
 @media(max-width:760px){.stay-days,.stay-controls{grid-template-columns:minmax(0,1fr)}.stay-controls{gap:10px}.stay .outing-actions .btn{width:100%}}
+
+/* Concierge • percorsi di soggiorno */
+.guest-sky{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:#10394e;min-height:clamp(165px,24vw,300px);display:flex;align-items:end;padding:clamp(19px,4vw,40px);color:white}
+.guest-sky img.photo,.guest-sky:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.guest-sky:after{content:"";z-index:-1;background:linear-gradient(0deg,#08293def,transparent 90%)}
+.guest-sky span{font-size:.77rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.guest-sky h1{font:normal clamp(1.9rem,5vw,3.8rem)/1.07 Georgia,serif;color:white;margin:.25rem 0 0}
+.guest-picker h2,.guest-practical h2{font:normal clamp(1.45rem,3vw,2rem)/1.15 Georgia,serif;margin:1.35rem 0 .85rem}
+.guest-options,.guest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guest-options button{background:white;color:var(--ink);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:44px minmax(0,1fr) 12px;gap:12px;align-items:center;text-align:left;padding:17px 14px;cursor:pointer;font:inherit;overflow-wrap:anywhere}
+.guest-options button:is(:hover,:focus-visible){background:#f4fafb;border-color:var(--sea)}
+.guest-options svg{background:#e2f2ef;color:#11665f;padding:8px;width:44px;border-radius:50%}
+.guest-options button:nth-child(2) svg{background:#e5eff8;color:#175375}
+.guest-options button:last-child svg{background:#faeee6;color:#994d2d}
+.guest-options strong{display:block;font:normal 1.33rem/1.15 Georgia,serif}
+.guest-options small,.guest-picker>p,.guest-practical p,.guest-trip small{display:block;color:var(--ink-soft);font-size:.91rem;line-height:1.45;margin:.3rem 0 0}
+.guest-options i{font:1.6rem Georgia;color:var(--sea)}
+.guest-picker>p{margin:1rem 0 1.5rem}
+.guest-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;color:var(--sea);margin-bottom:15px;overflow-wrap:anywhere}
+.guest-bar button{min-height:44px;background:white;color:var(--sea);font:inherit;font-size:.88rem;border:1px solid var(--line);border-radius:22px;padding:6px 14px;cursor:pointer}
+.guest-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0}
+.guest-grid>div,.guest-house{border-radius:18px;border:1px solid var(--line);background:white;padding:clamp(16px,2vw,24px)}
+.guest-practical h2{margin-top:0}
+.guest-practical .guest-access{border-left:3px solid #aa6140;padding:10px 14px;background:#faf0e9;color:var(--ink)}
+.guest-trip label{display:block;font-weight:700}
+.guest-trip select{display:block;margin:6px 0 14px;background:#f6fafb;color:var(--ink);font:inherit;width:100%;min-height:46px;padding:8px;border:1px solid #b6c8cf;border-radius:10px}
+.guest-trip .text-link{display:inline-block;margin-top:12px}
+.guest-practical .context-links{flex-wrap:wrap}
+@media(max-width:980px){.guest-options{grid-template-columns:1fr;gap:9px}.guest-options button{padding:13px 12px}}
+@media(max-width:720px){.guest-grid{grid-template-columns:1fr}.guest-options strong{font-size:1.24rem}}

@@ -32,6 +32,10 @@ function venueMedia(v){
 }
 
 function pgHome(){
+ if(guestMode==='work'||guestMode==='visit')return practicalHome();
+ if(!guestMode)return guestPicker()+'<section class="guest-browse"><h2>'+esc(guestCopy[LANG].guide)+'</h2><div class="stay-ideas">'+
+ [['itinerari','need_today'],['mangiare','need_food'],['spiagge','need_sea'],['senzaauto','need_help']].map(([r,k])=>'<a href="#'+r+'">'+esc(t(k))+'</a>').join('')+'</div></section>';
+
  return '<section class="hero home-hero">'+photoMarkup('hero',true)+'<div class="hero-copy"><span class="kicker">'+esc(t('concierge_name'))+'</span><h1>'+esc(t('hero_title'))+'</h1><p>'+esc(t('host_voice'))+'</p><a class="btn btn--primary" href="#esplora" data-explore>'+esc(t('need_today'))+' ↓</a></div></section>'+
  '<section class="blk concierge-today" id="esplora" aria-labelledby="today-title"><div><span class="ordinal">01 · '+esc(t('guide_kicker'))+'</span><h2 class="sec" id="today-title">'+esc(t('need_today'))+'</h2><p class="sub">'+esc(t('plan_intro'))+'</p></div><div class="context-links"><a class="quick" href="#itinerari">'+esc(stayCopy[LANG].title)+' →</a><a class="quick" href="#senzaauto">'+esc(t('nav_senzaauto'))+'</a><a class="quick" href="#aperitivi">'+esc(t('evening'))+'</a><a class="quick" href="#vento">'+esc(t('beach_teaser'))+'</a></div>'+outingPanel()+'</section>'+
  '<section class="blk concierge-food" aria-labelledby="food-title">'+photoMarkup('fregola')+'<div><span class="ordinal">02</span><h2 class="sec" id="food-title">'+esc(t('need_food'))+'</h2><p class="sub">'+esc(t('food_teaser'))+'</p><div class="card__foot"><a class="btn btn--primary" href="#mangiare">'+esc(t('nav_mangiare'))+' →</a><a class="btn btn--ghost" href="#aperitivi">'+esc(t('nav_aperitivi'))+'</a><a class="text-link" href="#sapori">'+esc(t('nav_sapori'))+'</a></div></div></section>'+
@@ -114,8 +118,8 @@ function outingResult(){
   (outing.mode==='transit'?'<p class="outing-note">'+esc(L(place.note))+'</p>':'')+
   outingLinks(place.query);
 }
-function outingLinks(query){
- const route=(a,b)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+outing.mode;
+function outingLinks(query,mode=outing.mode){
+ const route=(a,b)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+mode;
  const home=CONFIG.home.address;
  return '<div class="outing-actions">'+externalLink(route(home,query),t('outingGo'),'btn btn--primary')+
   externalLink(route(query,home),t('outingBack'))+'</div><small>'+esc(t('outingMap'))+'</small>';
@@ -165,4 +169,59 @@ function nearbyServices(){
  const c=stayCopy[LANG];
  return '<section class="stay"><h2>'+esc(c.near)+'</h2><p>'+esc(c.serviceNote)+'</p><div class="stay-ideas">'+
  ['supermercati','farmacie','fermate autobus','bancomat'].map((q,i)=>externalLink(mapSearch(q+' vicino a '+CONFIG.home.address),c.services[i],'text-link')).join('')+'</div></section>';
+}
+
+// No guest category in URLs, analytics, storage or account data.
+let guestMode=null;
+const guestModes=['holiday','work','visit'];
+const guestIcons=[
+ 'M3 16h26M8 16a8 8 0 0 1 16 0M16 2v3M4 6l3 3M28 6l-3 3M4 22q3-3 6 0t6 0 6 0 6 0M8 27q4-3 8 0t8 0',
+ 'M4 9h24v18H4zM11 9V5h10v4M4 15q12 6 24 0M16 17v4',
+ 'M16 28C12 24 3 18 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 7-9 13-13 17zM12 15h8M16 11v8'
+];
+function guestPicker(){
+ const c=guestCopy[LANG];
+ return '<section class="guest-picker" aria-labelledby="guest-start"><div class="guest-sky">'+photoMarkup('hero',true)+
+ '<div><span>Piccolabellavista</span><h1 id="guest-start" tabindex="-1">'+esc(c.welcome)+'</h1></div></div>'+
+ '<h2>'+esc(c.question)+'</h2><div class="guest-options">'+guestModes.map((m,i)=>
+ '<button data-guest="'+m+'"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+guestIcons[i]+'"/></svg><span><strong>'+esc(c.names[i])+'</strong><small>'+esc(c.descriptions[i])+'</small></span><i aria-hidden="true">›</i></button>').join('')+
+ '</div><p>'+esc(c.note)+'</p></section>';
+}
+function guestBar(){
+ const c=guestCopy[LANG];
+ return '<div class="guest-bar"><span>'+esc(guestMode?c.names[guestModes.indexOf(guestMode)]:t('concierge_name'))+'</span><button data-guest="reset">'+esc(guestMode?c.change:c.choose)+'</button></div>';
+}
+const guestTrip={work:0,visit:0,mode:'transit'};
+function guestStops(){
+ const c=guestCopy[LANG];
+ if(guestMode==='visit')return [
+ ['Brotzu','Ospedale San Michele Brotzu Cagliari'],['Businco','Ospedale Oncologico Businco Cagliari'],
+ ['Microcitemico','Ospedale Microcitemico Cagliari'],['Policlinico Duilio Casula','Policlinico Universitario Duilio Casula Monserrato']];
+ return ['stazione','aeroporto','centro'].map((id,i)=>[[c.station,c.airport,c.city][i],GUIDE.transit.find(p=>p.id===id).query]);
+}
+function practicalHome(){
+ const c=guestCopy[LANG],visit=guestMode==='visit',stops=guestStops();
+ const items=['pranzo veloce','gastronomia da asporto','parcheggi','lavanderie','farmacie','supermercati','giardini pubblici'];
+ const nearby=(visit?[4,1,5,6]:[0,1,2,3,5]).map(i=>externalLink(mapSearch(items[i]+' vicino a '+CONFIG.home.address),c.near[i],'quick')).join('');
+ const options=(list,current)=>list.map(([id,label])=>'<option value="'+id+'"'+(id===current?' selected':'')+'>'+esc(label)+'</option>').join('');
+ return '<section class="guest-practical"><h1 tabindex="-1">'+esc(visit?c.care:c.work)+'</h1>'+
+ (visit?'<p class="guest-access">'+esc(t('hospital_access'))+'</p>':'')+
+ '<div class="guest-grid"><div class="guest-trip"><label>'+esc(c.dest)+'<select id="guest-place">'+options(stops.map(([name],i)=>[i,name]),guestTrip[guestMode])+'</select></label>'+
+ '<label>'+esc(c.mode)+'<select id="guest-mode">'+options([['transit',t('outingBus')],['driving',t('outingCar')]],guestTrip.mode)+'</select></label>'+
+ '<div id="guest-directions" aria-live="polite">'+outingLinks(stops[guestTrip[guestMode]][1],guestTrip.mode)+'</div>'+
+ (visit?'<p>'+esc(c.check)+'</p><a class="text-link" href="#ospedali">'+esc(c.details)+' →</a>':'<a class="text-link" href="#senzaauto">'+esc(t('nav_senzaauto'))+' →</a>')+
+ '</div><div class="guest-local"><h2>'+esc(visit?c.useful:c.quick)+'</h2><div class="context-links">'+nearby+'</div><p>'+esc(c.warning)+'</p></div></div>'+
+ '<section class="guest-house"><h2>'+esc(c.home)+'</h2><p>'+esc(t('house_services'))+'</p><div class="stay-ideas"><a href="#casa">'+esc(t('nav_casa'))+'</a>'+
+ (visit?'<a href="#utili">'+esc(t('nav_utili'))+'</a>':'<a href="#aperitivi">'+esc(c.relax)+'</a><a href="#itinerari">'+esc(stayCopy[LANG].title)+'</a>')+
+ externalLink('https://wa.me/393931104422',c.help,'text-link')+'</div></section></section>';
+}
+function chooseGuest(value){
+ guestMode=guestModes.includes(value)?value:null;
+ guestTrip.work=guestTrip.visit=0;
+ guestTrip.mode='transit';
+ state.route='home';
+ if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);
+ render();
+ const heading=document.querySelector('#view h1');
+ if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
 }
